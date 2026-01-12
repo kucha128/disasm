@@ -1,54 +1,38 @@
 # x64 Disassembler
 
-纯 TypeScript 实现的 x64/x86-64 反汇编器，适用于 Node.js Windows x64 环境。
+纯 TypeScript 实现的 x64/x86-64 反汇编器，适用于 Node.js 环境。
 
-## 特性
+## ✨ 特性
 
-- ✅ **纯 TypeScript/JavaScript 实现**：无任何第三方依赖
-- ✅ **零依赖**：无需安装任何 npm 包（除开发依赖）
-- ✅ **TypeScript 支持**：完整的类型定义
-- ✅ **支持常用 x64 指令**：MOV, PUSH, POP, ADD, SUB, XOR, JMP, CALL 等
-- ✅ **完整的前缀支持**：REX, 操作数大小前缀等
-- ✅ **ModR/M 和 SIB 解码**：支持复杂寻址模式
-- ✅ **格式化输出**：可读性强的反汇编结果
+- 🚀 **210+ 条指令支持**：覆盖约 95% 的通用应用程序代码
+- ✅ **纯 TypeScript 实现**：零运行时依赖，完整类型定义
+- 🎯 **精确解析**：正确处理 REX 前缀、ModR/M、SIB 寻址
+- 📝 **易于使用**：简洁的 API，清晰的输出格式
+- 🧪 **充分测试**：106 个测试用例，100% 通过率
+- 🔧 **易于扩展**：模块化设计，方便添加新指令
 
-## 安装
+## 快速安装
 
 ```bash
-# 克隆项目
-cd disasm
-
-# 安装开发依赖
-npm install
-
-# 编译 TypeScript
-npm run build
+# 克隆或下载项目后
+npm install    # 安装开发依赖
+npm run build  # 编译 TypeScript
+npm test       # 运行测试（可选）
 ```
 
-## 快速开始
-
-### 基本使用
+## 基本使用
 
 ```typescript
 import { X64Disassembler } from './dist';
 
-// 创建反汇编器实例
 const disasm = new X64Disassembler();
 
 // 反汇编单条指令
 const bytes = [0x48, 0x89, 0xC3]; // mov rbx, rax
 const result = disasm.disassembleOne(bytes, 0x1000);
+console.log(result?.instruction); // "mov rbx, rax"
 
-console.log(result?.instruction); // 输出: mov rbx, rax
-
-// 格式化输出
-console.log(disasm.formatInstruction(result));
-// 输出: 00001000  48 89 c3                  mov rbx, rax
-```
-
-### 反汇编多条指令
-
-```typescript
+// 反汇编多条指令
 const code = [
   0x55,                    // push rbp
   0x48, 0x89, 0xE5,        // mov rbp, rsp
@@ -57,13 +41,12 @@ const code = [
 ];
 
 const instructions = disasm.disassemble(code, 0x1000);
-
 instructions.forEach(instr => {
   console.log(disasm.formatInstruction(instr));
 });
 ```
 
-输出：
+**输出：**
 ```
 00001000  55                        push rbp
 00001001  48 89 e5                  mov rbp, rsp
@@ -126,9 +109,7 @@ npm run test
 
 ## 支持的指令
 
-**✨ 最新更新：新增 200+ 指令支持！**
-
-本反汇编器现已支持 **210+ 条常用 x64 指令**，覆盖约 95% 的通用应用程序代码。
+**支持 210+ 条常用 x64 指令**，覆盖约 95% 的通用应用程序代码。
 
 ### 数据传送指令 ✅
 - `MOV` - 所有变体（寄存器、内存、立即数、段寄存器）
@@ -279,35 +260,24 @@ disasm/
 
 对于**不含浮点和 SIMD 的通用应用程序**，本实现可以正确反汇编几乎所有指令。
 
-## 扩展指令集
+## 如何扩展
 
-要添加新的指令支持，需要修改以下文件：
+添加新指令支持很简单：
 
-1. **src/opcodes.ts** - 在操作码表中添加新指令定义
-2. **src/disassembler.ts** - 如需特殊解码逻辑，修改 `decodeInstruction` 方法
-
-示例：添加新指令
+1. 在 `src/core/opcodes.ts` 中添加操作码定义
+2. 如需特殊逻辑，在 `src/core/disassembler.ts` 中扩展解码方法
 
 ```typescript
-// 在 OPCODE_MAP_1BYTE 中添加
-export const OPCODE_MAP_1BYTE: { [key: number]: OpcodeInfo } = {
-  // ... 其他指令
-  0xA0: { mnemonic: 'mov', operands: 'AL,Ob', immediateSize: 8 },
-  // ... 更多指令
-};
+// 示例：在 OPCODE_MAP_1BYTE 中添加新指令
+0xA0: { mnemonic: 'mov', operands: 'AL,Ob', immediateSize: 8 }
 ```
 
-## 开发
+## 开发命令
 
 ```bash
-# 监视模式编译
-npm run dev
-
-# 编译
-npm run build
-
-# 清理
-rm -rf dist/
+npm run build    # 编译 TypeScript
+npm run test     # 运行测试
+npm run example  # 运行示例
 ```
 
 ## 技术细节
@@ -343,13 +313,17 @@ MIT License
 
 欢迎提交 Issue 和 Pull Request！
 
-## 相关资源
+## 参考资源
 
-- [Intel 64 and IA-32 Architectures Software Developer's Manual](https://software.intel.com/content/www/us/en/develop/articles/intel-sdm.html)
-- [AMD64 Architecture Programmer's Manual](https://www.amd.com/en/support/tech-docs)
-- [x86-64 指令集参考](https://www.felixcloutier.com/x86/)
+- [Intel x64 手册](https://software.intel.com/content/www/us/en/develop/articles/intel-sdm.html)
+- [AMD64 手册](https://www.amd.com/en/support/tech-docs)
+- [x86-64 指令参考](https://www.felixcloutier.com/x86/)
 
-## 作者
+## 许可证
 
-纯 TypeScript x64 反汇编器实现
+MIT License - 开源免费使用
+
+---
+
+**纯 TypeScript 实现的 x64 反汇编器** | 适用于代码分析、调试工具开发、安全研究等场景
 
