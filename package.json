@@ -1,0 +1,30 @@
+{
+  "name": "x64-disassembler",
+  "version": "1.0.0",
+  "description": "Pure TypeScript x64 disassembler for Node.js",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "example": "npm run build && node dist/examples/example.js",
+    "test": "npm run build && node dist/tests/test.js"
+  },
+  "keywords": [
+    "x64",
+    "disassembler",
+    "assembly",
+    "x86-64",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
+
